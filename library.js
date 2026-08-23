@@ -45,7 +45,7 @@ function displayBookCard(book) {
     title.textContent   = "Title : "    + book.title;
     author.textContent  = "Author : "   + book.author;
     pages.textContent   = "Pages : "    + book.pages;
-    read.textContent    = "Read : "     + book.isRead ? "Yes" : "No";
+    read.textContent    = "Read : "     + (book.isRead ? "Yes" : "No");
 
     card.appendChild(title);
     card.appendChild(author);
