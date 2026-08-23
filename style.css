@@ -1,0 +1,18 @@
+:root, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+}
+
+body, .card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    gap: 20px;
+    flex-direction: column;
+    border: 1px solid black;
+    padding: 20px;
+}
