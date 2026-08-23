@@ -33,7 +33,6 @@ addBookToLibrary("Zekula Land", "Lionel", 377, true, myLibrary);
 displayLibrary(myLibrary);
 
 function displayBookCard(book) {
-    const body      = document.querySelector("body");
     const card      = document.createElement("div");
     const title     = document.createElement("span");
     const author    = document.createElement("span");
@@ -52,9 +51,60 @@ function displayBookCard(book) {
     card.appendChild(pages);
     card.appendChild(read);
 
-    body.appendChild(card);
+    document.body.appendChild(card);
 }
 
 for (const book of myLibrary)
     displayBookCard(book);
 
+function displayAddBookForm() {
+    const form = document.createElement("form");
+
+    const titleLabel = document.createElement("label");
+    const titleInput = document.createElement("input");
+
+    const authorLabel = document.createElement("label");
+    const authorInput = document.createElement("input");
+
+    const pagesLabel = document.createElement("label");
+    const pagesInput = document.createElement("input");
+
+    const readLabel = document.createElement("label");
+    const readInput = document.createElement("input");
+
+    titleLabel.setAttribute("for", "title");
+    titleInput.setAttribute("id", "title");
+    titleInput.setAttribute("type", "text");
+
+    authorLabel.setAttribute("for", "author");
+    authorInput.setAttribute("id", "author");
+    authorInput.setAttribute("type", "text");
+
+    pagesLabel.setAttribute("for", "pages");
+    pagesInput.setAttribute("id", "pages");
+    pagesInput.setAttribute("type", "number");
+
+    readLabel.setAttribute("for", "read-status");
+    readInput.setAttribute("id", "read-status");
+    readInput.setAttribute("type", "checkbox");
+
+    titleLabel.textContent  = "Title";
+    authorLabel.textContent = "Author";
+    pagesLabel.textContent  = "Pages";
+    readLabel.textContent   = "Read";
+
+    form.append(
+        titleLabel,
+        titleInput,
+        authorLabel,
+        authorInput,
+        pagesLabel,
+        pagesInput,
+        readLabel,
+        readInput
+    );
+
+    document.body.appendChild(form);
+}
+
+displayAddBookForm();
