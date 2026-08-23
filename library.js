@@ -55,4 +55,6 @@ function displayBookCard(book) {
     body.appendChild(card);
 }
 
-displayBookCard(myLibrary.at(0));
+for (const book of myLibrary)
+    displayBookCard(book);
+
