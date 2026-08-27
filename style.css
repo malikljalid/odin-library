@@ -10,6 +10,15 @@ body, .card {
     align-items: center;
 }
 
+form {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    border: 1px solid black;
+    padding: 18px;
+}
+
 .card {
     gap: 20px;
     flex-direction: column;
