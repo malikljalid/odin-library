@@ -107,4 +107,10 @@ function displayAddBookForm() {
     document.body.appendChild(form);
 }
 
-displayAddBookForm();
+function domAddBookToLibrary() {
+    const button = document.querySelector("button");
+
+    button.addEventListener("click", displayAddBookForm);
+}
+
+domAddBookToLibrary();
