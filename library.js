@@ -57,8 +57,9 @@ function displayBookCard(book) {
 for (const book of myLibrary)
     displayBookCard(book);
 
-function displayAddBookForm() {
-    const form = document.createElement("form");
+function createBookForm() {
+    const dialog = document.createElement("dialog");
+    const form   = document.createElement("form");
 
     const titleLabel = document.createElement("label");
     const titleInput = document.createElement("input");
@@ -71,6 +72,8 @@ function displayAddBookForm() {
 
     const readLabel = document.createElement("label");
     const readInput = document.createElement("input");
+
+    const submitBtn = document.createElement("button");
 
     titleLabel.setAttribute("for", "title");
     titleInput.setAttribute("id", "title");
@@ -88,10 +91,14 @@ function displayAddBookForm() {
     readInput.setAttribute("id", "read-status");
     readInput.setAttribute("type", "checkbox");
 
+    submitBtn.setAttribute("type", "submit");
+    submitBtn.setAttribute("class", "closeDialog");
+
     titleLabel.textContent  = "Title";
     authorLabel.textContent = "Author";
     pagesLabel.textContent  = "Pages";
     readLabel.textContent   = "Read";
+    submitBtn.textContent   = "Submit";
 
     form.append(
         titleLabel,
@@ -101,16 +108,26 @@ function displayAddBookForm() {
         pagesLabel,
         pagesInput,
         readLabel,
-        readInput
+        readInput,
+        submitBtn
     );
 
-    document.body.appendChild(form);
+    dialog.appendChild(form);
+    document.body.appendChild(dialog);
+
+    return (dialog);
 }
 
-function domAddBookToLibrary() {
-    const button = document.querySelector("button");
+function showButton(dialog) {
+    const showButton = document.querySelector(".add-book");
 
-    button.addEventListener("click", displayAddBookForm);
+    showButton.addEventListener("click", () => dialog.showModal());
 }
 
-domAddBookToLibrary();
+function closeButton(dialog) {
+    const closeButton = document.querySelector(".closeDialog");
+
+    closeButton.addEventListener("click", () => dialog.close());
+}
+
+showButton(displayAddBookForm());
