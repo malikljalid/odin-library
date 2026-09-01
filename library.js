@@ -17,7 +17,10 @@ function Book(title, author, pages, isRead) {
 }
 
 function addBookToLibrary(title, author, pages, isRead, library) {
-    library.push(new Book(title, author, pages, isRead));
+    const newBook = new Book(title, author, pages, isRead);
+
+    library.push(newBook);
+    return (newBook);
 }
 
 function displayLibrary(library) {
@@ -33,6 +36,7 @@ addBookToLibrary("Zekula Land", "Lionel", 377, true, myLibrary);
 displayLibrary(myLibrary);
 
 function displayBookCard(book) {
+    const container = document.querySelector(".cards-container");
     const card      = document.createElement("div");
     const title     = document.createElement("span");
     const author    = document.createElement("span");
@@ -51,7 +55,8 @@ function displayBookCard(book) {
     card.appendChild(pages);
     card.appendChild(read);
 
-    document.body.appendChild(card);
+    container.appendChild(card);
+    document.body.appendChild(container);
 }
 
 for (const book of myLibrary)
@@ -102,7 +107,11 @@ function createAddBookForm() {
     readLabel.textContent   = "Read";
     submitBtn.textContent   = "Submit";
 
-    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("submit", (event) => { 
+        event.preventDefault();
+
+        displayBookCard(addBookToLibrary(titleInput.value, authorInput.value, Number(pagesInput.value), readInput.checked, myLibrary));
+    });
 
     form.append(
         titleLabel,
@@ -142,4 +151,3 @@ function displayAddBookForm() {
 }
 
 displayAddBookForm();
-
