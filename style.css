@@ -8,6 +8,8 @@ body, .card {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
+    gap: 22px;
 }
 
 form {
@@ -17,6 +19,17 @@ form {
     flex-direction: column;
     border: 1px solid black;
     padding: 18px;
+}
+
+
+.cards-container {
+    width: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    border: 1px solid pink;
+    padding: 42px;
 }
 
 .card {
