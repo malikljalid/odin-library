@@ -57,7 +57,9 @@ function displayBookCard(book) {
 for (const book of myLibrary)
     displayBookCard(book);
 
-function createBookForm() {
+
+
+function createAddBookForm() {
     const dialog = document.createElement("dialog");
     const form   = document.createElement("form");
 
@@ -100,6 +102,8 @@ function createBookForm() {
     readLabel.textContent   = "Read";
     submitBtn.textContent   = "Submit";
 
+    form.addEventListener("submit", (event) => event.preventDefault());
+
     form.append(
         titleLabel,
         titleInput,
@@ -130,4 +134,12 @@ function closeButton(dialog) {
     closeButton.addEventListener("click", () => dialog.close());
 }
 
-showButton(displayAddBookForm());
+function displayAddBookForm() {
+    const dialog = createAddBookForm();
+
+    showButton(dialog);
+    closeButton(dialog);
+}
+
+displayAddBookForm();
+
