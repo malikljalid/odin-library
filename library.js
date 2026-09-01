@@ -12,6 +12,7 @@ function Book(title, author, pages, isRead) {
         const author    = document.createElement("span");
         const pages     = document.createElement("span");
         const read      = document.createElement("span");
+        const remove = document.createElement("button");
 
         card.setAttribute("class", "card");
 
@@ -19,11 +20,13 @@ function Book(title, author, pages, isRead) {
         author.textContent  = "Author : "   + this.author;
         pages.textContent   = "Pages : "    + this.pages;
         read.textContent    = "Read : "     + (this.isRead ? "Yes" : "No");
+        remove.textContent  = "Remove";
 
         card.appendChild(title);
         card.appendChild(author);
         card.appendChild(pages);
         card.appendChild(read);
+        card.appendChild(remove);
 
         container.appendChild(card);
         document.body.appendChild(container);
@@ -96,7 +99,7 @@ function Page() {
 
         form.addEventListener("submit", (event) => { 
             event.preventDefault();
-            
+
             this.library.addNewBook(new Book(titleInput.value, authorInput.value, Number(pagesInput.value), readInput.checked));
             this.library.lastBook().display();
         });
