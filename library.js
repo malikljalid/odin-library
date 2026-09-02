@@ -12,9 +12,12 @@ function Book(title, author, pages, isRead) {
         const author    = document.createElement("span");
         const pages     = document.createElement("span");
         const read      = document.createElement("span");
-        const remove = document.createElement("button");
+        const remove    = document.createElement("button");
 
         card.setAttribute("class", "card");
+        card.setAttribute("data-book-id", this.id);
+
+        remove.classList.add("remove-book");
 
         title.textContent   = "Title : "    + this.title;
         author.textContent  = "Author : "   + this.author;
@@ -43,6 +46,10 @@ function Library() {
 
         this.books.push(newBook);
         return (newBook);
+    }
+
+    this.removeBook = function(bookId) {
+        this.books.splice(this.books.indexOf(bookId), 1);
     }
 
     this.display = function() {
@@ -89,7 +96,7 @@ function Page() {
         readInput.setAttribute("type", "checkbox");
 
         submitBtn.setAttribute("type", "submit");
-        submitBtn.setAttribute("class", "closeDialog");
+        submitBtn.setAttribute("class", "close-dialog");
 
         titleLabel.textContent  = "Title";
         authorLabel.textContent = "Author";
@@ -100,8 +107,10 @@ function Page() {
         form.addEventListener("submit", (event) => { 
             event.preventDefault();
 
-            this.library.addNewBook(new Book(titleInput.value, authorInput.value, Number(pagesInput.value), readInput.checked));
-            this.library.lastBook().display();
+            const book = new Book(titleInput.value, authorInput.value, Number(pagesInput.value), readInput.checked)
+            this.library.addNewBook(book);
+            book.display();
+            // this.library.lastBook().display();
         });
 
         form.append(
@@ -131,26 +140,40 @@ function Page() {
     }
 
     this.closeAddingBookForm = function() {
-        const closeButton = document.querySelector(".closeDialog");
+        const closeButton = document.querySelector(".close-dialog");
 
         closeButton.addEventListener("click", () => this.form.close());
+    }
+
+    this.removeBook = function () {
+        const removeBtns = document.querySelectorAll(".remove-book");
+        removeBtns.forEach((button) => { 
+            button.addEventListener("click", () => {
+                const card      = button.parentElement;
+                const container = card.parentElement;
+        console.log("X");
+
+                this.library.removeBook(card.dataset.bookId);
+                container.removeChild(card);
+            });
+        })
     }
 
     this.displayForm = function() {
         this.showAddingBookForm(this.form);
         this.closeAddingBookForm(this.form);
+        this.removeBook();
     }
 }
 
-const lib = new Library();
-
-lib.addNewBook(new Book("Not Me", "Mark", 100, true));
-lib.addNewBook(new Book("Money Making", "John", 22, false));
-lib.addNewBook(new Book("C The Programming Language", "Linus", 1044, false));
-lib.addNewBook(new Book("Zekula Land", "Lionel", 377, true));
-
-lib.display();
-
 const page = new Page();
+
+page.library.addNewBook(new Book("Not Me", "Mark", 100, true));
+page.library.addNewBook(new Book("Money Making", "John", 22, false));
+page.library.addNewBook(new Book("C The Programming Language", "Linus", 1044, false));
+page.library.addNewBook(new Book("Zekula Land", "Lionel", 377, true));
+
+page.library.display();
+
 
 page.displayForm();
