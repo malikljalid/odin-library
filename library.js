@@ -6,7 +6,6 @@ function Book(title, author, pages, isRead) {
     this.id     = crypto.randomUUID();
 
     this.getCardForDOM = function() {
-        // const container = document.querySelector(".cards-container");
         const card      = document.createElement("div");
         const title     = document.createElement("span");
         const author    = document.createElement("span");
@@ -25,19 +24,12 @@ function Book(title, author, pages, isRead) {
         read.textContent    = "Read : "     + (this.isRead ? "Yes" : "No");
         remove.textContent  = "Remove";
 
-        // remove.addEventListener("click", () => {
-        //         // this.library.removeBook(card.dataset.bookId);
-        //         card.remove();
-        // });
-
         card.appendChild(title);
         card.appendChild(author);
         card.appendChild(pages);
         card.appendChild(read);
         card.appendChild(remove);
 
-        // container.appendChild(card);
-        // document.body.appendChild(container);
         return (card);
     }
 }
@@ -57,19 +49,11 @@ function Library() {
     this.removeBook = function(bookId) {
         this.books.splice(this.books.indexOf(bookId), 1);
     }
-
-    // this.display = function() {
-    //     for (const book of this.books)
-    //         book.display();
-    // }
 }
 
 function Page() {
     this.library    = new Library();                                    // backend
     this.container  = document.querySelector(".cards-container");       // frontend
-    this.removeBtns = function() { return document.querySelectorAll(".remove-book") };
-    this.dialogBtn  = document.querySelector(".add-book");
-    this.body       = document.querySelector("body");
 
     this.createAddingBookForm = function() {
         const dialog = document.createElement("dialog");
@@ -117,12 +101,12 @@ function Page() {
         form.addEventListener("submit", (event) => { 
             event.preventDefault();
 
-            const book = new Book(titleInput.value, authorInput.value, Number(pagesInput.value), readInput.checked);
-            const card = book.getCardForDOM();
+            const book      = new Book(titleInput.value, authorInput.value, Number(pagesInput.value), readInput.checked);
+            const card      = book.getCardForDOM();
+            const remove    = card.querySelector(".remove-book");
+
             this.library.addNewBook(book);
             this.container.appendChild(card);
-
-            const remove = card.querySelector(".remove-book");
             remove.addEventListener("click", () => { this.library.removeBook(book.id); card.remove(); });
         });
 
@@ -139,7 +123,7 @@ function Page() {
         );
 
         dialog.appendChild(form);
-        this.body.appendChild(dialog);
+        document.body.appendChild(dialog);
 
         return (dialog);
     }
@@ -147,9 +131,9 @@ function Page() {
     this.form = this.createAddingBookForm();
 
     this.showAddingBookForm = function() {
-        // const showButton = document.querySelector(".add-book");
+        const showButton = document.querySelector(".add-book");
 
-        this.dialogBtn.addEventListener("click", () => this.form.showModal());
+        showButton.addEventListener("click", () => this.form.showModal());
     }
 
     this.closeAddingBookForm = function() {
@@ -158,26 +142,9 @@ function Page() {
         closeButton.addEventListener("click", () => this.form.close());
     }
 
-    // this.removeBook = function () {
-    //     this.removeBtns().forEach((button) => {
-    //         console.log("HEEEEEEELO");
-    //         button.addEventListener("click", () => {
-    //             const card      = button.parentElement;
-
-    //             this.library.removeBook(card.dataset.bookId);
-    //             card.remove();
-    //         });
-    //     });
-    // }
-
     this.displayForm = function() {
         this.showAddingBookForm(this.form);
         this.closeAddingBookForm(this.form);
-        // this.removeBook();
-    }
-
-    this.displayPage = function() {
-        this.body.appendChild(this.container);
     }
 }
 
@@ -188,11 +155,11 @@ page.library.addNewBook(new Book("Money Making", "John", 22, false));
 page.library.addNewBook(new Book("C The Programming Language", "Linus", 1044, false));
 page.library.addNewBook(new Book("Zekula Land", "Lionel", 377, true));
 
-// page.library.display();
-for (const book of page.library.books)
-    page.container.appendChild(book.getCardForDOM());
+for (const book of page.library.books) {
+    const card = book.getCardForDOM();
+    card.addEventListener("click", () => { page.library.removeBook(book.id); card.remove(); });
+    page.container.appendChild(card);
+}
 
 // while(true)
     page.displayForm();
-
-// page.displayPage();
