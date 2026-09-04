@@ -5,14 +5,14 @@ function Book(title, author, pages, isRead) {
     this.isRead = isRead;
     this.id     = crypto.randomUUID();
 
-    this.display = function() {
-        const container = document.querySelector(".cards-container");
+    this.getCardForDOM = function() {
+        // const container = document.querySelector(".cards-container");
         const card      = document.createElement("div");
         const title     = document.createElement("span");
         const author    = document.createElement("span");
         const pages     = document.createElement("span");
         const read      = document.createElement("span");
-        const remove    = document.createElement("button");
+        const remove    = document.createElement("button");  // <---- SOLUTION !!! : write single event hundler just here ONCE, IMAAAGINE
 
         card.setAttribute("class", "card");
         card.setAttribute("data-book-id", this.id);
@@ -25,14 +25,20 @@ function Book(title, author, pages, isRead) {
         read.textContent    = "Read : "     + (this.isRead ? "Yes" : "No");
         remove.textContent  = "Remove";
 
+        // remove.addEventListener("click", () => {
+        //         // this.library.removeBook(card.dataset.bookId);
+        //         card.remove();
+        // });
+
         card.appendChild(title);
         card.appendChild(author);
         card.appendChild(pages);
         card.appendChild(read);
         card.appendChild(remove);
 
-        container.appendChild(card);
-        document.body.appendChild(container);
+        // container.appendChild(card);
+        // document.body.appendChild(container);
+        return (card);
     }
 }
 
@@ -52,14 +58,18 @@ function Library() {
         this.books.splice(this.books.indexOf(bookId), 1);
     }
 
-    this.display = function() {
-        for (const book of this.books)
-            book.display();
-    }
+    // this.display = function() {
+    //     for (const book of this.books)
+    //         book.display();
+    // }
 }
 
 function Page() {
-    this.library = new Library();
+    this.library    = new Library();                                    // backend
+    this.container  = document.querySelector(".cards-container");       // frontend
+    this.removeBtns = function() { return document.querySelectorAll(".remove-book") };
+    this.dialogBtn  = document.querySelector(".add-book");
+    this.body       = document.querySelector("body");
 
     this.createAddingBookForm = function() {
         const dialog = document.createElement("dialog");
@@ -107,10 +117,13 @@ function Page() {
         form.addEventListener("submit", (event) => { 
             event.preventDefault();
 
-            const book = new Book(titleInput.value, authorInput.value, Number(pagesInput.value), readInput.checked)
+            const book = new Book(titleInput.value, authorInput.value, Number(pagesInput.value), readInput.checked);
+            const card = book.getCardForDOM();
             this.library.addNewBook(book);
-            book.display();
-            // this.library.lastBook().display();
+            this.container.appendChild(card);
+
+            const remove = card.querySelector(".remove-book");
+            remove.addEventListener("click", () => { this.library.removeBook(book.id); card.remove(); });
         });
 
         form.append(
@@ -126,7 +139,7 @@ function Page() {
         );
 
         dialog.appendChild(form);
-        document.body.appendChild(dialog);
+        this.body.appendChild(dialog);
 
         return (dialog);
     }
@@ -134,9 +147,9 @@ function Page() {
     this.form = this.createAddingBookForm();
 
     this.showAddingBookForm = function() {
-        const showButton = document.querySelector(".add-book");
+        // const showButton = document.querySelector(".add-book");
 
-        showButton.addEventListener("click", () => this.form.showModal());
+        this.dialogBtn.addEventListener("click", () => this.form.showModal());
     }
 
     this.closeAddingBookForm = function() {
@@ -145,24 +158,26 @@ function Page() {
         closeButton.addEventListener("click", () => this.form.close());
     }
 
-    this.removeBook = function () {
-        const removeBtns = document.querySelectorAll(".remove-book");
-        removeBtns.forEach((button) => { 
-            button.addEventListener("click", () => {
-                const card      = button.parentElement;
-                const container = card.parentElement;
-        console.log("X");
+    // this.removeBook = function () {
+    //     this.removeBtns().forEach((button) => {
+    //         console.log("HEEEEEEELO");
+    //         button.addEventListener("click", () => {
+    //             const card      = button.parentElement;
 
-                this.library.removeBook(card.dataset.bookId);
-                container.removeChild(card);
-            });
-        })
-    }
+    //             this.library.removeBook(card.dataset.bookId);
+    //             card.remove();
+    //         });
+    //     });
+    // }
 
     this.displayForm = function() {
         this.showAddingBookForm(this.form);
         this.closeAddingBookForm(this.form);
-        this.removeBook();
+        // this.removeBook();
+    }
+
+    this.displayPage = function() {
+        this.body.appendChild(this.container);
     }
 }
 
@@ -173,7 +188,11 @@ page.library.addNewBook(new Book("Money Making", "John", 22, false));
 page.library.addNewBook(new Book("C The Programming Language", "Linus", 1044, false));
 page.library.addNewBook(new Book("Zekula Land", "Lionel", 377, true));
 
-page.library.display();
+// page.library.display();
+for (const book of page.library.books)
+    page.container.appendChild(book.getCardForDOM());
 
+// while(true)
+    page.displayForm();
 
-page.displayForm();
+// page.displayPage();
