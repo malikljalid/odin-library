@@ -11,7 +11,8 @@ function Book(title, author, pages, isRead) {
         const author    = document.createElement("span");
         const pages     = document.createElement("span");
         const read      = document.createElement("span");
-        const remove    = document.createElement("button");  // <---- SOLUTION !!! : write single event hundler just here ONCE, IMAAAGINE
+        const isRead    = document.createElement("button");
+        const remove    = document.createElement("button");
 
         card.setAttribute("class", "card");
         card.setAttribute("data-book-id", this.id);
@@ -22,12 +23,20 @@ function Book(title, author, pages, isRead) {
         author.textContent  = "Author : "   + this.author;
         pages.textContent   = "Pages : "    + this.pages;
         read.textContent    = "Read : "     + (this.isRead ? "Yes" : "No");
+        isRead.textContent  = "Mark as read";
         remove.textContent  = "Remove";
+
+        isRead.addEventListener("click", () => { 
+            this.isRead         = !(this.isRead);
+            read.textContent    = "Read : "     + (this.isRead ? "Yes" : "No");
+            isRead.textContent  = this.isRead ? "Mark as unread" : "Mark as read";
+         });
 
         card.appendChild(title);
         card.appendChild(author);
         card.appendChild(pages);
         card.appendChild(read);
+        card.appendChild(isRead);
         card.appendChild(remove);
 
         return (card);
@@ -157,7 +166,7 @@ page.library.addNewBook(new Book("Zekula Land", "Lionel", 377, true));
 
 for (const book of page.library.books) {
     const card = book.getCardForDOM();
-    card.addEventListener("click", () => { page.library.removeBook(book.id); card.remove(); });
+    card.querySelector(".remove-book").addEventListener("click", () => { page.library.removeBook(book.id); card.remove(); });
     page.container.appendChild(card);
 }
 
